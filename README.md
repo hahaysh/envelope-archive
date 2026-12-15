@@ -28,21 +28,30 @@ rsync -a --delete --exclude .git \
 
 ## Waitlist form
 
-`assets/site.js` has one integration point near the top:
+`assets/site.js` has one integration point near the top — the live configuration posts to a
+Google Form owned by the account (`WaglNet Archive — early access waitlist`):
 
 ```js
-var WAITLIST_ENDPOINT = "";  // e.g. "https://formspree.io/f/xxxxxxx"
-var WAITLIST_FIELDS = null;  // Google Form entry ids, alternative to a JSON endpoint
+var WAITLIST_ENDPOINT =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeOBJuEjo3r0Pc0PzrisuR75AOjZplGZKHNhfQSApQVz09EIQ/formResponse";
+var WAITLIST_FIELDS = {
+  email: "entry.184570001",      // Work email
+  plan: "entry.1766228261",     // Plan interest
+  source: "entry.68197929"      // Source (path + utm/ref)
+};
 var CONTACT_EMAIL = "hahaysh@gmail.com";
 ```
 
-* `WAITLIST_ENDPOINT` is empty → the form does **not** claim a signup; it asks the visitor to
-  email the contact address instead, and keeps the draft in their own browser only.
+* Google Form backend (`WAITLIST_FIELDS` set) → form-encoded `no-cors` POST to `/formResponse`.
+  The browser cannot read the result, so the page confirms on a network-level success only;
+  the entry ID mapping must be refreshed if the form's questions are ever deleted or re-added
+  (read them from the published form's HTML, `FB_PUBLIC_LOAD_DATA_`).
 * JSON endpoint (Formspree, Cloudflare Worker, …) → `fetch` POST with
-  `{email, plan, page, submitted_at, utm_*}` and a real success/failure distinction.
-* Google Form → set `WAITLIST_ENDPOINT` to the form's `/formResponse` URL and `WAITLIST_FIELDS`
-  to `{email: "entry.…", plan: "entry.…", page: "entry.…"}`; the POST is form-encoded and
-  `no-cors`, so the browser cannot read the result.
+  `{email, plan, page, source, submitted_at, utm_*}` and a real success/failure distinction.
+* `WAITLIST_ENDPOINT` empty → the form does **not** claim a signup; it asks the visitor to email
+  the contact address instead, and keeps the draft in their own browser only.
+* Changing the form means changing the responder URL, the three entry IDs, and `privacy.html`
+  (which names Google LLC as the processor).
 
 ## Files
 
@@ -64,3 +73,6 @@ says so.
   (domain not registered) to the GitHub Pages address; contact address changed from
   `hello@waglnet.com` to a real mailbox; the unconfigured-waitlist message no longer claims a
   signup that would reach no one.
+* 2026-12-15 (later) — waitlist wired to the Google Form; `privacy.html` now names Google LLC as
+  the form processor. Verified end to end from the live page: a submission appeared in the form's
+  responses within seconds.
