@@ -18,8 +18,13 @@
 (function () {
   "use strict";
 
-  var WAITLIST_ENDPOINT = ""; // e.g. "https://formspree.io/f/xxxxxxx"
-  var WAITLIST_FIELDS = null; // Google Form entry ids, see above
+  var WAITLIST_ENDPOINT =
+    "https://docs.google.com/forms/d/e/1FAIpQLSeOBJuEjo3r0Pc0PzrisuR75AOjZplGZKHNhfQSApQVz09EIQ/formResponse";
+  var WAITLIST_FIELDS = {
+    email: "entry.184570001",
+    plan: "entry.1766228261",
+    source: "entry.68197929"
+  };
   var CONTACT_EMAIL = "hahaysh@gmail.com";
 
   var form = document.getElementById("waitlist-form");
@@ -77,6 +82,9 @@
       email: value,
       plan: plan ? plan.value : "",
       page: window.location.pathname,
+      // Path plus query string, so a Google Form row still shows which channel
+      // (utm/ref) a signup came from.
+      source: (window.location.pathname + window.location.search).slice(0, 300),
       submitted_at: new Date().toISOString()
     };
     Object.assign(payload, utm());
