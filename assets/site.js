@@ -8,7 +8,9 @@
  *   2. A Google Form (no CORS headers, answered with an opaque response):
  *        WAITLIST_ENDPOINT  = "https://docs.google.com/forms/d/e/.../formResponse"
  *        WAITLIST_FIELDS    = { email: "entry.1000001", plan: "entry.1000002",
- *                               page: "entry.1000003" }
+ *                               source: "entry.1000003" }
+ *      Each key names a payload field and each value is that question's entry id;
+ *      `source` is the page path plus any utm/ref query, sent as one answer.
  *
  * While WAITLIST_ENDPOINT is empty the form validates and stores the signup in
  * this browser only, so the page can be reviewed without sending anything
