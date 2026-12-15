@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of service — WaglNet Docusign Archive</title>
+<meta name="description" content="Terms for using the WaglNet Docusign Archive: what the service does, what you may do with it, pricing, refunds and liability.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hahaysh.github.io/envelope-archive/terms.html">
+<meta name="theme-color" content="#101c2c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="9" fill="#ED524F"/>
+        <path d="M9 12.5l4 9 3-6 3 6 4-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">WaglNet</span>
+      <span class="brand-product">Archive</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small btn-primary" href="index.html#waitlist">Get early access</a>
+  </div>
+</header>
+
+<main class="doc">
+  <a class="back" href="index.html">← Back to the overview</a>
+  <h1>Terms of service</h1>
+  <p class="meta">Last updated: 15 December 2026</p>
+
+  <p>These terms govern your use of the WaglNet Docusign Archive (“the Service”), operated by
+     WaglNet, Seoul, Republic of Korea. By connecting an account or buying a plan you agree to
+     them. If you are agreeing for an organisation, you confirm you may do so.</p>
+
+  <h2>1. What the Service does</h2>
+  <p>The Service connects to a Docusign account through Docusign's OAuth 2.0 and eSignature REST
+     API, lists envelopes that match a date and status filter you choose, downloads each envelope's
+     document archive (signed documents and the Certificate of Completion), and packages the result
+     into a ZIP with a metadata CSV, a manifest of SHA-256 hashes and a reconciliation report.</p>
+
+  <h2>2. What the Service does not do</h2>
+  <ul>
+    <li>It does not sign, send, alter, delete or void envelopes.</li>
+    <li>It does not scrape the Docusign web application, read page content, or automate clicks.</li>
+    <li>It does not replace Docusign. It requires an active Docusign account with API access.</li>
+    <li>It is not affiliated with, endorsed by, or sponsored by Docusign, Inc.</li>
+  </ul>
+
+  <h2>3. Your account and authorisation</h2>
+  <p>You authorise the Service through Docusign's consent screen with the <code>signature</code>
+     scope. You confirm that you are entitled to access the envelopes you archive and that you may
+     copy them. You can revoke access at any time in Docusign or with “Disconnect” in the Service;
+     revocation stops any future job.</p>
+  <p>You are responsible for keeping the machine and browser session you use secure, and for telling
+     us promptly if you believe someone else has used your connection.</p>
+
+  <h2>4. Acceptable use</h2>
+  <p>You may use the Service only for data you are allowed to export. You must not use it to obtain
+     another person's documents without authority, to circumvent Docusign's rate limits or access
+     controls, to resell raw Docusign data, or in violation of Docusign's terms or applicable law.
+     We may suspend a job that appears to do any of these.</p>
+
+  <h2>5. Plans, prices and payment</h2>
+  <table>
+    <thead><tr><th>Plan</th><th>Price</th><th>Envelope limit</th></tr></thead>
+    <tbody>
+      <tr><td>Starter</td><td>US$29 one-time</td><td>500 envelopes</td></tr>
+      <tr><td>Pro</td><td>US$99 one-time</td><td>5,000 envelopes</td></tr>
+      <tr><td>Business</td><td>US$299 one-time</td><td>50,000 envelopes</td></tr>
+    </tbody>
+  </table>
+  <p>Prices are in US dollars and exclude any tax that the merchant of record must add. A plan is
+     for one Docusign account and one archive of the selected range; re-running the same range within
+     the plan's re-run window is included. Payments are processed by a merchant of record, whose
+     receipt names the seller for tax purposes.</p>
+
+  <h2>6. Refunds</h2>
+  <p>If a run cannot produce the envelopes Docusign reports for the filter you selected, tell us
+     within 14 days and we refund that purchase in full — the reconciliation report is the evidence.
+     If the Service could not run at all because of a fault on our side, the same applies. Beyond
+     that, because the deliverable is produced immediately, purchases are final once a complete
+     archive has been delivered.</p>
+
+  <h2>7. Availability and limits</h2>
+  <p>Docusign limits API calls per account (currently 3,000 per hour, with a 500-call burst per 30
+     seconds). Large archives therefore take hours and share that budget with your other
+     integrations. We pace requests and resume after interruptions, but we cannot promise a
+     completion time for very large accounts.</p>
+  <p>We aim for high availability but do not guarantee uninterrupted service. Planned maintenance
+     is announced to active customers by email.</p>
+
+  <h2>8. Your data</h2>
+  <p>You keep ownership of your documents and metadata. We process them only to produce your
+     archive, as described in the <a href="privacy.html">privacy notice</a>, and delete working
+     copies within 1 hour of packaging. The finished ZIP is removed after 7 days.</p>
+
+  <h2>9. Intellectual property</h2>
+  <p>The Service, its interface and its source code are ours. Your documents remain yours. Feedback
+     you send may be used to improve the Service without obligation.</p>
+
+  <h2>10. Disclaimers and liability</h2>
+  <p>The Service is provided “as is”. To the extent permitted by law, we disclaim implied
+     warranties of merchantability, fitness for a particular purpose and non-infringement. We are
+     not liable for indirect or consequential loss, and our total liability for any claim is limited
+     to the amount you paid for the affected plan. Nothing here limits liability that cannot be
+     limited by law.</p>
+
+  <h2>11. Termination</h2>
+  <p>You may stop using the Service at any time and disconnect your account. We may suspend or end
+     access if these terms are breached, if required by law, or if Docusign withdraws the API access
+     the Service depends on. If we end the Service for our own reasons, we refund unused plans.</p>
+
+  <h2>12. Governing law</h2>
+  <p>These terms are governed by the laws of the Republic of Korea, and the courts of Seoul have
+     exclusive jurisdiction, without prejudice to mandatory consumer protections where you live.</p>
+
+  <h2>13. Contact</h2>
+  <p><a href="mailto:hahaysh@gmail.com">hahaysh@gmail.com</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">WaglNet <span>Archive</span></p>
+      <p class="footer-note">Bulk export for Docusign eSignature.<br>Seoul, Republic of Korea.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Overview</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:hahaysh@gmail.com">hahaysh@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

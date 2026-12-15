@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy notice — WaglNet Docusign Archive</title>
+<meta name="description" content="What the WaglNet Docusign Archive collects, why, how long it keeps it, and how to delete it.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hahaysh.github.io/envelope-archive/privacy.html">
+<meta name="theme-color" content="#101c2c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="9" fill="#ED524F"/>
+        <path d="M9 12.5l4 9 3-6 3 6 4-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">WaglNet</span>
+      <span class="brand-product">Archive</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small btn-primary" href="index.html#waitlist">Get early access</a>
+  </div>
+</header>
+
+<main class="doc">
+  <a class="back" href="index.html">← Back to the overview</a>
+  <h1>Privacy notice</h1>
+  <p class="meta">Last updated: 15 December 2026 · Applies to hahaysh.github.io/envelope-archive and the archive service.</p>
+
+  <p>WaglNet builds a bulk archive tool for Docusign accounts. This notice explains what
+     information we handle, why we handle it, and how to have it deleted. It is written to be
+     read, not to hide behind.</p>
+
+  <h2>1. Who is responsible</h2>
+  <p>WaglNet (“we”, “us”), Seoul, Republic of Korea, is the operator of this site and service.
+     Contact for any privacy question or request: <a href="mailto:hahaysh@gmail.com">hahaysh@gmail.com</a>.
+     The legal entity that will issue invoices is named on the invoice at the time of purchase.</p>
+
+  <h2>2. What we collect</h2>
+  <table>
+    <thead><tr><th>Data</th><th>When</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Email address (and optional plan choice)</td><td>When you submit the early access form</td><td>To send you the one message you asked for about early access</td></tr>
+      <tr><td>Docusign OAuth tokens (access + refresh)</td><td>When you connect your Docusign account</td><td>To call the Docusign API on your behalf. Encrypted at rest and deleted when you disconnect or after 30 days of inactivity</td></tr>
+      <tr><td>Envelope metadata (IDs, subjects, dates, sender, status)</td><td>While an archive job runs</td><td>To list the envelopes, name the folders, and build the CSV and manifest</td></tr>
+      <tr><td>Envelope documents (signed PDFs, Certificates of Completion)</td><td>While an archive job runs</td><td>Only to assemble your ZIP. Working copies are deleted within 1 hour of packaging</td></tr>
+      <tr><td>Job logs (counts, error messages)</td><td>While a job runs</td><td>To show progress, retry failures and produce the reconciliation report</td></tr>
+      <tr><td>Payment data</td><td>Only if you buy a plan</td><td>Handled by our merchant of record; we never see your card number</td></tr>
+    </tbody>
+  </table>
+
+  <p>We do not run third-party analytics, advertising pixels, or social embeds on this site, and we
+     do not use cookies for tracking. The page stores your draft waitlist entry in your own browser
+     (<code>localStorage</code>) only if you submit the form while the page is in review mode.</p>
+
+  <h2>3. Docusign data and your role</h2>
+  <p>When you connect an account, the documents belong to you or your organisation. You keep all
+     rights to them. We process them as your processor and only for the purpose of producing your
+     archive. We do not read the content of your documents for any other purpose, do not train
+     models on them, and do not share them.</p>
+  <p>The connection uses Docusign's OAuth 2.0 Authorization Code flow with PKCE and the
+     <code>signature</code> scope. We never receive your Docusign password. You can revoke access at
+     any time in Docusign under <em>Settings → Connected Apps</em> (or <em>Apps and Keys</em> for
+     developer accounts), and in our app with “Disconnect”.</p>
+
+  <h2>4. How long we keep it</h2>
+  <ul>
+    <li>Archive working files: deleted within 1 hour of the ZIP being packaged.</li>
+    <li>The finished ZIP: available for download for 7 days, then deleted.</li>
+    <li>OAuth tokens: until you disconnect, or 30 days after your last archive job.</li>
+    <li>Job logs without document content: 90 days.</li>
+    <li>Waitlist email: until you ask us to remove it, or 12 months after the waitlist closes.</li>
+  </ul>
+
+  <h2>5. Who else is involved</h2>
+  <p>We use infrastructure providers to run the service and a merchant of record to take payments.
+     Their names are listed here before public launch; each is bound by a data processing agreement.
+     We do not sell personal data, and we disclose it to authorities only when legally required and,
+     where permitted, after telling you.</p>
+
+  <h2>6. Your rights</h2>
+  <p>You can ask for a copy of your data, correction, deletion, restriction, or portability, and you
+     can object to processing. Email <a href="mailto:hahaysh@gmail.com">hahaysh@gmail.com</a> and we
+     respond within 30 days. You may also complain to your local data protection authority
+     (in Korea, the Personal Information Protection Commission).</p>
+
+  <h2>7. Security</h2>
+  <p>Traffic is encrypted with TLS. Tokens are stored encrypted at rest and never written to logs.
+     Access to production systems is limited to the operator. If a breach affects your data, we
+     notify you and the relevant authority without undue delay.</p>
+
+  <h2>8. International transfers</h2>
+  <p>The service may process data in the Republic of Korea, the European Union and the United States.
+     Where data leaves Korea or the EEA, we rely on standard contractual clauses or an equivalent
+     safeguard.</p>
+
+  <h2>9. Changes</h2>
+  <p>If this notice changes materially we will post the new version here and email waitlist members
+     before the change takes effect. The date at the top always shows the current version.</p>
+
+  <h2>10. Trademarks</h2>
+  <p>Docusign is a trademark of Docusign, Inc. WaglNet Archive is an independent product, not
+     affiliated with, endorsed by, or sponsored by Docusign, Inc.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">WaglNet <span>Archive</span></p>
+      <p class="footer-note">Bulk export for Docusign eSignature.<br>Seoul, Republic of Korea.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Overview</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:hahaysh@gmail.com">hahaysh@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

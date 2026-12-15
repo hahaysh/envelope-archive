@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk download Docusign envelopes — one ZIP, reconciled | WaglNet Archive</title>
+<meta name="description" content="Download every completed Docusign envelope in one archive: signed PDFs, Certificates of Completion, a metadata CSV and a reconciled manifest. OAuth only, no install, no Retrieve add-on.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hahaysh.github.io/envelope-archive/">
+<meta name="theme-color" content="#101c2c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WaglNet">
+<meta property="og:title" content="Bulk download Docusign envelopes — one ZIP, reconciled">
+<meta property="og:description" content="Every completed envelope as signed PDFs plus Certificates of Completion, with a metadata CSV and a manifest that reconciles. No Retrieve licence, no Windows app.">
+<meta property="og:url" content="https://hahaysh.github.io/envelope-archive/">
+<meta property="og:image" content="https://hahaysh.github.io/envelope-archive/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "WaglNet Docusign Archive",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Bulk export of completed Docusign envelopes into one archive with signed PDFs, Certificates of Completion, a metadata CSV and a reconciled manifest.",
+      "offers": [
+        {"@type": "Offer", "name": "Starter", "price": "29", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Pro", "price": "99", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Business", "price": "299", "priceCurrency": "USD"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Does this violate the Docusign terms of service?", "acceptedAnswer": {"@type": "Answer", "text": "No. The archive uses Docusign's OAuth 2.0 and eSignature REST API only. It never scrapes the web app, never reads the DOM and never stores your password."}},
+        {"@type": "Question", "name": "Do I need Docusign admin rights?", "acceptedAnswer": {"@type": "Answer", "text": "No administrator step is required. You sign in with your own Docusign account and grant the signature scope. If your account's permission profile blocks API access, an admin has to allow it."}},
+        {"@type": "Question", "name": "How long does a 10,000 envelope archive take?", "acceptedAnswer": {"@type": "Answer", "text": "Docusign allows 3,000 API calls per hour per account, shared with every other integration. One call per envelope means roughly three and a half hours or more, so large archives run in the background and can be resumed."}},
+        {"@type": "Question", "name": "Are envelopes older than two years included?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The archive always sends an explicit from_date and to_date, which lifts Docusign's default two-year window."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="WaglNet home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="28" height="28" rx="9" fill="#ED524F"/>
+        <path d="M9 12.5l4 9 3-6 3 6 4-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">WaglNet</span>
+      <span class="brand-product">Archive</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#inside">What you get</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small btn-primary" href="#waitlist">Get early access</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Bulk export for Docusign eSignature</p>
+        <h1>Every completed envelope. One ZIP. No Retrieve licence.</h1>
+        <p class="lede">
+          Connect your Docusign account with OAuth. We pull every completed envelope —
+          its signed PDFs plus its Certificate of Completion — into a single archive with
+          a metadata CSV, a full manifest and a count that reconciles.
+          Built for the people Docusign still tells to download them one at a time.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#waitlist">Join early access</a>
+          <a class="btn btn-ghost" href="#inside">See what's in the ZIP</a>
+        </div>
+        <ul class="trust-row">
+          <li>OAuth only — we never see your password</li>
+          <li>No install, no admin rights</li>
+          <li>Your files, deleted after delivery</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="receipt">
+          <div class="receipt-head">
+            <span class="dot-row"><i></i><i></i><i></i></span>
+            <span class="receipt-title">Archive job · 2019-01-01 → today</span>
+          </div>
+          <dl class="receipt-stats">
+            <div><dt>Envelopes</dt><dd>4,812</dd></div>
+            <div><dt>Documents</dt><dd>9,731</dd></div>
+            <div><dt>Failed</dt><dd class="ok">0</dd></div>
+          </dl>
+          <pre class="tree">Envelopes/
+  2024-05-02_NDA Acme_7f3a91c2/
+    documents/Acme NDA.pdf
+    documents/CertificateOfCompletion.pdf
+  2024-05-03_MSA Globex_2b8d04aa/
+    documents/Globex MSA.pdf
+metadata/
+  envelopes.csv
+  manifest.json
+RECONCILIATION.md</pre>
+          <p class="receipt-foot"><span class="pill-ok">Reconciled</span> 4,812 planned · 4,812 stored</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="The problem">
+    <div class="wrap">
+      <div class="problem-grid">
+        <div>
+          <h2>The download that takes three weekends</h2>
+          <p class="section-lede">
+            Docusign's web app has no “select all”. Its own staff answer says so, and has said
+            so since 2022: bulk download is simply not in the product. The documented
+            alternatives are a Windows-only Retrieve add-on, a paid connector, or per-envelope
+            clicking.
+          </p>
+        </div>
+        <figure class="quote">
+          <blockquote>
+            “Within the Web Application, I'm afraid we do not offer an option to bulk download
+            your envelopes, you will need to download them one by one.”
+          </blockquote>
+          <figcaption>Docusign community staff reply, 2022 — the same answer still appears in 2026</figcaption>
+        </figure>
+      </div>
+      <ul class="stat-row">
+        <li><strong>7 years</strong><span>of the same feature request, closed as “existing functionality”</span></li>
+        <li><strong>11,000+</strong><span>views on one Stack Overflow question about bulk download</span></li>
+        <li><strong>$6,000</strong><span>list price of the Retrieve add-on on a public government price list</span></li>
+        <li><strong>0</strong><span>competing tools that do this through the official API</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, then it runs by itself</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>Connect with OAuth</h3>
+          <p>You sign in on Docusign's own consent screen and approve the <code>signature</code>
+             scope. No password, no API key to paste, and you can revoke access at any time from
+             Docusign.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>Pick a range</h3>
+          <p>Choose completed envelopes between two dates — 2015 to today is fine. We always
+             send an explicit date range, which lifts Docusign's two-year default window.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>Receive one archive</h3>
+          <p>Each envelope becomes a folder with its documents and Certificate of Completion.
+             The ZIP also carries a CSV, a manifest with SHA-256 hashes, and a reconciliation
+             report. Large jobs pause and resume without downloading anything twice.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="inside">
+    <div class="wrap inside-grid">
+      <div>
+        <p class="eyebrow">What you get</p>
+        <h2>An archive you can hand to an auditor</h2>
+        <p class="section-lede">
+          Not a folder of PDFs with names like <code>document(3).pdf</code>. Every envelope keeps
+          its date, its subject and its identity, and every file carries a hash.
+        </p>
+        <ul class="check-list">
+          <li><strong>Signed documents, untouched.</strong> Straight from the envelope archive
+              endpoint, one ZIP per envelope, extracted without renaming your files.</li>
+          <li><strong>Certificate of Completion</strong> for every envelope, as Docusign issues it.</li>
+          <li><strong>envelopes.csv</strong> — 15 columns: ID, subject, status, sent/completed
+              timestamps, sender, recipients, custom fields, document count, size, folder, error.</li>
+          <li><strong>manifest.json</strong> — the same index plus a SHA-256 for every file.</li>
+          <li><strong>RECONCILIATION.md</strong> — what Docusign reported for your filter, what was
+              planned, what landed, and every failure with its reason.</li>
+          <li><strong>Folders that read like a filing cabinet.</strong>
+              <code>2024-05-02_NDA Acme_7f3a91c2</code>, collisions included.</li>
+        </ul>
+      </div>
+      <aside class="aside-card">
+        <h3>Built for the awkward accounts</h3>
+        <dl>
+          <dt>IT blocks installs</dt>
+          <dd>It is a web app. Nothing to deploy, no Windows machine required.</dd>
+          <dt>You are leaving Docusign</dt>
+          <dd>Archive the whole history before the subscription ends, in one pass.</dd>
+          <dt>Audit or legal hold</dt>
+          <dd>Proof of what was signed, when, by whom, with a hash per file.</dd>
+          <dt>The account is huge</dt>
+          <dd>The queue respects the 3,000 calls/hour account limit and resumes after interruptions.</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>One archive, one price — a fraction of the alternative</h2>
+      <p class="section-lede center">
+        Launch pricing for early access. No subscription, no per-seat fee, no card needed to join the waitlist.
+      </p>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3>Starter</h3>
+          <p class="price"><span>$</span>29<small> one-time</small></p>
+          <p class="price-note">Up to 500 envelopes</p>
+          <ul>
+            <li>One Docusign account</li>
+            <li>PDFs + Certificates of Completion</li>
+            <li>envelopes.csv &amp; manifest</li>
+            <li>Reconciliation report</li>
+            <li>Re-run the same range for 30 days</li>
+          </ul>
+          <a class="btn btn-outline" href="#waitlist" data-plan="Starter $29">Start with 500</a>
+        </article>
+        <article class="price-card featured">
+          <p class="badge">Most chosen</p>
+          <h3>Pro</h3>
+          <p class="price"><span>$</span>99<small> one-time</small></p>
+          <p class="price-note">Up to 5,000 envelopes</p>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Folders by year, subject and envelope ID</li>
+            <li>Resume after a dropped connection</li>
+            <li>Priority email support</li>
+            <li>Re-run the same range for 90 days</li>
+          </ul>
+          <a class="btn btn-primary" href="#waitlist" data-plan="Pro $99">Archive 5,000</a>
+        </article>
+        <article class="price-card">
+          <h3>Business</h3>
+          <p class="price"><span>$</span>299<small> one-time</small></p>
+          <p class="price-note">Up to 50,000 envelopes</p>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Audit pack with signed reconciliation</li>
+            <li>Overnight scheduling</li>
+            <li>Onboarding call for IT-restricted teams</li>
+            <li>Re-run the same range for 12 months</li>
+          </ul>
+          <a class="btn btn-outline" href="#waitlist" data-plan="Business $299">Archive 50,000</a>
+        </article>
+      </div>
+
+      <div class="compare">
+        <p class="compare-title">What bulk extraction costs today</p>
+        <table>
+          <caption class="sr-only">Comparison of bulk archive options</caption>
+          <thead>
+            <tr><th scope="col">Option</th><th scope="col">Typical cost</th><th scope="col">Catch</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Docusign Retrieve add-on</td><td>$ thousands / yr — <strong>$6,000</strong> on a public state price list</td><td>Windows-only, hourly job limits, add-on contract</td></tr>
+            <tr><td>Archive agency</td><td><strong>$4,000</strong> for 50,000 envelopes</td><td>Your documents leave your control</td></tr>
+            <tr><td>Write the script yourself</td><td>2–3 weeks of engineering</td><td>OAuth, pagination, rate limits, retries, reconciliation</td></tr>
+            <tr class="highlight"><td>WaglNet Archive</td><td><strong>$29 / $99 / $299</strong> one-time</td><td>You approve access once; the archive is yours</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="security">
+    <div class="wrap">
+      <p class="eyebrow">Security &amp; terms</p>
+      <h2>It runs on the API, not on your screen</h2>
+      <div class="security-grid">
+        <div>
+          <h3>OAuth 2.0, one scope</h3>
+          <p>Authorization Code flow with PKCE, scope <code>signature</code>. You approve access on
+             Docusign's domain. We never receive your password, and revoking the connection in
+             Docusign ends our access immediately.</p>
+        </div>
+        <div>
+          <h3>Deleted after delivery</h3>
+          <p>Working files are removed within one hour of the archive being packaged, and stored
+             tokens are deleted when you disconnect. The shipped engine can also run on your own
+             machine, in which case nothing leaves it.</p>
+        </div>
+        <div>
+          <h3>No scraping, ever</h3>
+          <p>Docusign prohibits screen scraping and automated page extraction. This product does
+             none of it: no browser extension, no DOM reading, no simulated clicks. Every byte comes
+             through the documented eSignature REST API under Docusign's developer terms.</p>
+        </div>
+        <div>
+          <h3>No tracking pixels</h3>
+          <p>This page loads no third-party scripts, fonts or analytics. The only thing we ask for
+             is the email address you choose to submit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions people ask before they connect</h2>
+      <details open>
+        <summary>Does this violate Docusign's terms of service?</summary>
+        <p>No. We use the OAuth 2.0 and eSignature REST API under Docusign's developer terms. We do
+           not scrape the web app, do not read page source, and do not automate clicks. The
+           developer terms allow extracting data as needed to support your integration.</p>
+      </details>
+      <details>
+        <summary>Do I need administrator rights?</summary>
+        <p>No admin step is required to start: you sign in with your own account and grant the
+           <code>signature</code> scope. If your account's permission profile blocks API access or
+           third-party apps, an administrator has to allow it first — we tell you before anything
+           is downloaded.</p>
+      </details>
+      <details>
+        <summary>How long does a large archive take?</summary>
+        <p>Docusign allows 3,000 API calls per hour per account, shared with every other integration
+           on that account, and one envelope needs one document call. 10,000 envelopes therefore
+           takes at least three and a half hours — usually longer. The job runs in the background,
+           survives a closed laptop, and never downloads the same envelope twice.</p>
+      </details>
+      <details>
+        <summary>My envelopes are older than two years. Will they be included?</summary>
+        <p>Yes. Docusign's envelope list only defaults to the last two years when you omit a start
+           date. We always send an explicit <code>from_date</code> and <code>to_date</code>, so a
+           2015 range works.</p>
+      </details>
+      <details>
+        <summary>Is the Certificate of Completion included?</summary>
+        <p>Yes, one per envelope, exactly as Docusign returns it from the archive endpoint. If your
+           account's plan does not include certificates, the envelope still arrives with its signed
+           documents and we flag the missing certificate in the report.</p>
+      </details>
+      <details>
+        <summary>What happens if one envelope fails?</summary>
+        <p>The job keeps going. Failures are retried, then listed in RECONCILIATION.md and in the CSV
+           with the reason. A resume re-queues only the failures — never the envelopes already on
+           disk.</p>
+      </details>
+      <details>
+        <summary>Can I archive to Google Drive or OneDrive?</summary>
+        <p>Not yet. Today you download the ZIP. Direct-to-drive storage is on the roadmap after
+           launch.</p>
+      </details>
+      <details>
+        <summary>Are you affiliated with Docusign?</summary>
+        <p>No. WaglNet Archive is an independent product built on Docusign's public API. Docusign,
+           Inc. has not endorsed or sponsored it, and “Docusign” is used only to describe what the
+           product connects to.</p>
+      </details>
+      <details>
+        <summary>What if the archive is incomplete?</summary>
+        <p>If a run cannot produce the envelopes Docusign reports for your filter, you do not pay.
+           The reconciliation report shows exactly what is missing and why before you are charged.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section cta-section" id="waitlist">
+    <div class="wrap narrow center">
+      <p class="eyebrow">Early access</p>
+      <h2>Be first when the archive opens</h2>
+      <p class="section-lede">
+        We are testing with a small group of Docusign accounts before public launch. Leave your
+        email and we will send one message when your slot is ready — nothing else.
+      </p>
+      <form class="waitlist-form" id="waitlist-form" novalidate>
+        <label class="sr-only" for="email">Work email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+               placeholder="you@company.com" required aria-describedby="waitlist-note">
+        <input type="hidden" id="plan" name="plan" value="">
+        <button class="btn btn-primary" type="submit">Request access</button>
+      </form>
+      <p class="form-note" id="waitlist-note" role="status" aria-live="polite">
+        No card, no Docusign credentials, no spam. Unsubscribe in one click.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">WaglNet <span>Archive</span></p>
+      <p class="footer-note">Bulk export for Docusign eSignature.<br>Seoul, Republic of Korea.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:hahaysh@gmail.com">hahaysh@gmail.com</a>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p>
+      WaglNet Archive is not affiliated with, endorsed by, or sponsored by Docusign, Inc.
+      Docusign is a trademark of Docusign, Inc. Used only to describe compatibility.
+    </p>
+    <p>© <span id="year">2026</span> WaglNet. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
